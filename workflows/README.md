@@ -6,6 +6,7 @@
 
 - 从材料或参数新写、重构销售案例：`generate-case-story.md`
 - 新案例或完整重做：`new-case-video.md`
+- 两个品牌共同署名的品牌故事或产品推广：`co-branded-brand-story-video.md`
 - 手机竖屏 9:16 视频：`new-vertical-video.md`
 - 小红书竖屏 2-3 分钟案例视频：`new-xiaohongshu-case-video.md`
 - 改旁白、音色、字幕、分镜、图片或局部成片：`revise-video.md`

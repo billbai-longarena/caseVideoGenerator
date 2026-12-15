@@ -62,6 +62,7 @@ case source/materials
 
 ## 联合品牌视频
 
+- 联合品牌故事或产品推广按 `workflows/co-branded-brand-story-video.md` 执行；它不是销售案例工作流。
 - 需要联合品牌时，在项目私有的 `brand/` 目录提供已获授权的合作方 Logo，并在 schema-v2 plan 顶层声明 `coBrand`。
 - 联合品牌视频使用项目声明的 `visualTheme` 和 `stylePrefix`；品牌色只从已授权的项目资产或品牌规范中读取，不写入公共示例。
 - 公开仓库不包含任何客户 Logo、品牌字体或合作方原始素材。
@@ -108,7 +109,7 @@ The Azure generator writes `audio/narration_azure.wav`, `narration.tts.txt`, `na
 - FDE (AI-adoption) series videos use the bright variant of that watercolor family (`fde-bright-watercolor`): higher-key luminous sky/light cobalt blue, generous cream-paper negative space, sunny cadmium-yellow highlights, thin translucent washes, and light backgrounds without deep navy or heavy shadow areas.
 - Custom-column videos may define a project-specific visual family. Carry the style through the top-level `stylePrefix` in `image_prompts.json` and route Remotion chrome colors through `visualTheme` in `engine/remotion/src/theme.ts`, keeping the public defaults unchanged.
 - The 女性领导力 100 (women's leadership, Xiaohongshu vertical) series uses `women-leadership-five-color-watercolor`, established by WL-002: high-key cream paper with leaf green `#59A55D`, warm yellow `#EFDB56`, mist blue `#7D9DC6`, warm orange `#ECA23F`, and terracotta red `#CA4D2A`; near-black ink foreground accents, generous negative space, and no deep navy or heavy shadows. Chrome routes through the five-color `women-leadership` theme branch. The earlier red-watercolor family is retired for all new and revised production. Full spec lives in `input/women_leadership_100/series_blueprint.md` §5.1.
-- Character portraits in every series (sales, sales-management, FDE) must depict Chinese people; generation prompts must explicitly declare a Chinese subject along with the pure-white background and half-body framing, and render readiness blocks portrait prompts missing any of the three.
+- Character portraits in every series (sales, sales-management, FDE) must depict Chinese people; generation prompts must explicitly declare a Chinese subject along with the pure-white background and half-body framing, and render readiness blocks portrait prompts missing any of the three. For identity protection, generate portraits directly as artistic silhouettes/painted abstractions (watercolor, gouache, cut-paper, screen-print, or equivalent) with no recognizable eyes, nose, mouth, pupils, skin texture, or facial anatomy. Never generate a realistic face and apply mosaic, Gaussian blur, ellipse blur, or censor-like smudging afterward.
 - Sales-management videos use the local warm manager-silhouette family by default: near-black foreground silhouettes, deep navy layers, cobalt blue, burnt orange/gray-peach backlight, cream-to-amber glow, cut-paper/screen-print feel, clean negative space, and no detailed faces. Do not convert manager videos into the sales watercolor style unless the user explicitly asks.
 - Keep generated background prompts free of logos, readable text, numerals, letters, watermarks, UI screenshots, and source-document screenshots. Numbers, percentages, money, and acronyms belong in Remotion text layers, not in generated background art.
 - Background images carry scene and atmosphere only: no clear human faces and no story characters in background art. People always appear as separate character-portrait assets (white background, half-body); never embed main characters or recognizable faces in generated backgrounds.
@@ -146,6 +147,7 @@ scripts/case-video render output/<project>
 - Vertical projects use `editorial` scenes only; the shared template layouts are 16:9-only and the validator rejects them on a vertical canvas.
 - Vertical backgrounds: declare `"size": "864x1536"` in `image_prompts.json` (per-record `size` overrides for mixed assets; portraits stay 1024x1024). The image generator swaps style-prefix composition phrasing for vertical framing automatically. Never crop landscape backgrounds into vertical use.
 - Engine vertical behavior is centralized in `engine/remotion/src/canvas.ts` plus `IS_VERTICAL` branches in `VisualBeatTrack.tsx`, `SubtitleBar.tsx`, `CoverLayer.tsx`, `TransitionWipe.tsx`, `AnnotateLayer.tsx`, and `BrandBug.tsx`; keep the knowledge-base doc in sync when those values change.
+- Vertical covers use a translucent full-canvas veil so the underlying illustration remains visible; title contrast belongs in the local dark `glass` title card. The shared `CoverLayer` baseline is approximately `rgba(...,0.68)`/`rgba(...,0.56)` for the cream veil stops. Do not restore an almost-opaque beige cover mask.
 - Pull vertical content toward the center: platform overlay UI (视频号/小红书 top tabs, bottom avatar/description/action rail) covers the edges. The safe area keeps essential content between y 320 and y 1240, the brand chip sits at `top: 310`, and the subtitle bar floats at `bottom: 400`. The top-right ChapterBadge is never rendered on vertical.
 - On-screen labels must be audience-facing: scene `chapter`/`kicker` render as visible text (kicker chip, cover, landscape badge, `chapter-circle` transitions). Never put internal director terms such as `钩子`/`悬念`/`反转` in them; those belong in `dramaticFunction`/`directorialIntent`.
 
@@ -156,6 +158,8 @@ After rendering, run ffprobe and extract a contact sheet or key frames. Check:
 - video stream and audio stream exist
 - 1920x1080, 30fps unless the storyboard intentionally changes it
 - no black frames or blank canvas
+- cover background remains visually distinguishable beneath the translucent veil, while title text remains readable in its local card
+- portraits read as generated artistic silhouettes/paintings, not blurred or mosaiced photographs
 - subtitles, headlines, keywords, and info cards do not overlap
 - narration duration and video duration are close
 - years, money, percentages, and ranges are spoken correctly

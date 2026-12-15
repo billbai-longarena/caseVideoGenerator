@@ -22,6 +22,11 @@ const titleFontSize = (title: string) => {
   return 96;
 };
 
+// Keep the opening illustration visible on mobile. Title contrast belongs in
+// the local dark glass card below, not in an opaque beige full-screen mask.
+const COVER_VEIL_BACKGROUND =
+  "linear-gradient(145deg, rgba(246,239,218,0.68), rgba(237,225,196,0.56)), radial-gradient(circle at 18% 18%, rgba(239,219,86,0.24), transparent 32%), radial-gradient(circle at 82% 78%, rgba(202,77,42,0.18), transparent 36%)";
+
 export const CoverLayer: React.FC<{proofOnly?: boolean}> = ({proofOnly = false}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -50,7 +55,7 @@ export const CoverLayer: React.FC<{proofOnly?: boolean}> = ({proofOnly = false})
         pointerEvents: "none",
         background: proofOnly
           ? "transparent"
-          : "linear-gradient(145deg, rgba(246,239,218,0.97), rgba(237,225,196,0.94)), radial-gradient(circle at 18% 18%, rgba(239,219,86,0.28), transparent 32%), radial-gradient(circle at 82% 78%, rgba(202,77,42,0.22), transparent 36%)",
+          : COVER_VEIL_BACKGROUND,
       }}
     >
       {proofOnly ? null : (

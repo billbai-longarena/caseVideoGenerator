@@ -33,6 +33,7 @@
 
 - `../workflows/generate-case-story.md`：从材料或参数生成销售案例模型和故事正文。
 - `../workflows/new-case-video.md`：从材料到成片。
+- `../workflows/co-branded-brand-story-video.md`：联合品牌故事/产品推广的 Logo、视觉主题、生产和专项 QA 合同。
 - `../workflows/new-vertical-video.md`：竖屏 9:16 手机视频(从标题旁白到竖版成片)。
 - `../workflows/revise-video.md`：旁白、画面和局部修订。
 - `../workflows/reuse-visual-assets.md`：新图 QA 后入池归档，以及在明确需要复用或修订连续性时检索、复核和 checkout。

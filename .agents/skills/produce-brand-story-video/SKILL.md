@@ -31,6 +31,7 @@ Brand story videos DO use:
 ## Route The Task
 
 - **Write brand story narration**: Follow `brand-story-narration.md` writing order. Choose 短片骨架 or 标准骨架 by target duration. Write `title.txt` and `narration.txt` in the same editorial step. Immediately create the project folder and persist `narration.txt` to disk.
+- **Create a co-branded promotion video**: Follow `../../../workflows/co-branded-brand-story-video.md` for authorized Logo handling, top-level `coBrand`, project-private visual colors, production audit, and Logo-specific QA. Also apply the vertical workflow when the requested canvas is 9:16.
 - **Create a complete video**: Follow `../../../workflows/new-case-video.md` for the pipeline (TTS → timeline → storyboard → assets → render → QA), substituting the brand story narration guide for the case narration guide.
 - **Change narration or timing**: Follow the audio path in `../../../workflows/revise-video.md`.
 - **Change storyboard or visuals**: Follow the visual path in `../../../workflows/revise-video.md`.
@@ -85,11 +86,21 @@ Checklist to run **at storyboard authoring time**, before calling `scripts/case-
    - explicit `Chinese person` declaration in the prompt
    - pure white background, half-body framing
    - project visual family style
+   - artistic abstraction: silhouette, watercolor, gouache, cut-paper, screen-print, or a comparable non-photorealistic treatment with no recognizable facial anatomy
+   - explicit exclusions for eyes, nose, mouth, pupils, skin pores, photorealism, mosaic pixels, Gaussian blur, and censor-like smudging
 4. Set `"asset": "<portrait-id>"` on every dialogue layer for that person.
 5. Run `scripts/case-video check output/<project>` — the validator now warns on any dialogue layer missing an `asset`.
 6. Generate portraits via `scripts/case-video images output/<project>` (portraits are generated alongside backgrounds).
 
 Do **not** proceed to `ready --stage plan` until all dialogue `asset` fields are filled.
+
+### Artistic identity protection
+
+Character de-identification is a generation contract, not a post-processing filter. Do not generate a realistic face and then apply mosaic, Gaussian blur, ellipse blur, or other censor effects. Generate the character directly as an artistic silhouette or painted abstraction: preserve role, pose, clothing, hair mass, gesture, and color family, while omitting recognizable eyes, nose, mouth, pupils, skin texture, and facial anatomy. Review the actual pixels before rendering; any portrait that reads like a blurred photograph must be regenerated.
+
+### Cover readability
+
+For vertical covers, keep the full-canvas veil visibly translucent so the source illustration remains legible. Use the shared `CoverLayer` treatment (current baseline: approximately `0.68`/`0.56` alpha for the two cream veil stops) and put contrast behind the title in the local dark `glass` card. Do not solve cover readability with an almost-opaque beige full-screen overlay. Intent-frame review must confirm both title readability and recognizable background structure.
 
 ## Preserve Creative Freedom
 

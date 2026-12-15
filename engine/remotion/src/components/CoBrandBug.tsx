@@ -1,7 +1,6 @@
 import React from "react";
-import {Img, spring, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
+import {Img, staticFile} from "remotion";
 import {fontStack, palette} from "../theme";
-import {SPRING_SETTLE} from "../anim/springs";
 import {storyboard} from "../data/storyboard";
 import {IS_VERTICAL, VERTICAL_CHROME_TOP, VERTICAL_MARGIN_X} from "../canvas";
 
@@ -10,13 +9,10 @@ import {IS_VERTICAL, VERTICAL_CHROME_TOP, VERTICAL_MARGIN_X} from "../canvas";
 // top-right corner for the whole video, above every layer including the
 // cover. Omit coBrand for single-brand videos and nothing renders.
 export const CoBrandBug: React.FC = () => {
-  const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
   const coBrand = storyboard.coBrand;
   if (!coBrand || coBrand.logos.length !== 2) {
     return null;
   }
-  const s = spring({frame: frame - 2, fps, config: SPRING_SETTLE, durationInFrames: 36});
 
   // Vertical: the top-right corner sits below the platform's top overlay UI,
   // aligned with the persistent brand chip row on the opposite side.
@@ -36,8 +32,6 @@ export const CoBrandBug: React.FC = () => {
         border: `2px solid ${palette.ink}`,
         borderRadius: 14,
         boxShadow: `4px 4px 0 rgba(0,0,0,0.35)`,
-        opacity: s,
-        transform: `translateX(${(1 - s) * 30}px)`,
       }}
     >
       <Img
